@@ -15,6 +15,78 @@ The system exposes:
 - evaluation utilities that compute WER / CER against People's Speech
   references.
 
+## Pipeline
+
+```mermaid
+flowchart LR
+    classDef io      fill:#1e242c,stroke:#3a4554,stroke-width:1px,color:#e6edf3
+    classDef asr     fill:#1d2a3a,stroke:#58a6ff,stroke-width:1.2px,color:#e6edf3
+    classDef nlu     fill:#1f2a23,stroke:#3fb950,stroke-width:1.2px,color:#e6edf3
+    classDef store   fill:#2a2520,stroke:#c9a227,stroke-width:1.2px,color:#e6edf3
+
+    DS[(MLCommons/peoples_speech<br/>streaming via datasets)]:::io
+    MIC[Microphone / Upload]:::io
+
+    MIC --> CAP[Capture<br/>asr.audio_io]:::asr
+    DS  --> CAP
+    CAP --> VAD[VAD<br/>energy + zero-crossing]:::asr
+    VAD --> ASR[ASR<br/>faster-whisper]:::asr
+
+    ASR --> INT[Intent<br/>bart-mnli]:::nlu
+    ASR --> ENT[Entities<br/>bert-ner]:::nlu
+    ASR --> SEN[Sentiment<br/>distilbert]:::nlu
+    ENT --> KW[Keywords<br/>YAKE]:::nlu
+    ENT --> SUM[Summary<br/>distilbart]:::nlu
+
+    INT --> ST[(SQLite Store<br/>storage.database)]:::store
+    ENT --> ST
+    SEN --> ST
+    KW  --> ST
+    SUM --> ST
+
+    ST --> API[REST + WebSocket<br/>FastAPI]:::io
+    ST --> EVAL[WER / CER<br/>jiwer]:::io
+```
+
+> The same diagram is rendered interactively in the browser demo
+> (`Pipeline` card at `/`). Each node turns blue while running, green
+> when done, and red on error; clicking a node opens a panel with the
+> module path, last-run timing, and a sample of that stage's output.
+
+ASCII fallback for viewers that don't render Mermaid:
+
+```
+                          +---------+
+                          | dataset |
+                          +----+----+
+                               |
+   +----------+        +-------v-------+        +-----+        +-----+
+   | mic /    +------->+   Capture     +------->+ VAD +------->+ ASR |
+   | upload   |        |  asr.audio_io |        +-----+        +--+--+
+   +----------+        +---------------+                          |
+                                                                  |
+              +-------------+-----------+------------+------------+
+              v             v           v            v            v
+          +-------+    +--------+   +--------+   +--------+   +--------+
+          |Intent |    |Entities|   |Sentmnt |   |Keywords|   |Summary |
+          |  BART |    |BERT-NER|   |DistilBT|   |  YAKE  |   |DistilBT|
+          +---+---+    +---+----+   +---+----+   +---+----+   +---+----+
+              |            |            |             |            |
+              +-----+------+-----+------+------+------+-----+------+
+                    |            |             |            |
+                    v            v             v            v
+                          +---------------+
+                          | SQLite store  |
+                          +-------+-------+
+                                  |
+                       +----------+----------+
+                       v                     v
+                +-------------+        +-----------+
+                | REST + WS   |        | WER / CER |
+                | FastAPI     |        |  jiwer    |
+                +-------------+        +-----------+
+```
+
 ## Components
 
 | Stage | Module | Default model |
@@ -41,7 +113,9 @@ python -m speech_understanding.cli serve
 
 Open `http://localhost:8000/` in a browser. Use the **Record** button to
 capture from the microphone, or drag a `.wav`/`.mp3`/`.flac`/`.ogg` file onto
-the drop zone.
+the drop zone. The **Pipeline** card animates each stage as a request flows
+through the system; click any node to inspect its module, runtime, and raw
+output.
 
 ### Docker
 
