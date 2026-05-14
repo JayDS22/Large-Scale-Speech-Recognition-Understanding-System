@@ -1,0 +1,42 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# editors / OS / tooling
+.DS_Store
+.idea/
+.vscode/
+*.swp
+.claude/
+.cursor/
+.aider*
+.continue/
+
+# tests / type-checkers
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# project data
+.env
+data/
+models/
+samples/
+runs/
+logs/
+*.wav
+*.flac
+*.mp3
+*.ogg
+*.opus
+*.db
+*.sqlite
+*.sqlite3

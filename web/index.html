@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Speech Understanding</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+<header class="topbar">
+    <div class="title">
+        <h1>Speech Understanding</h1>
+        <p class="subtitle">ASR + NLU pipeline over MLCommons People's Speech</p>
+    </div>
+    <div class="status" id="health">
+        <span class="dot" id="health-dot"></span>
+        <span id="health-text">checking</span>
+    </div>
+</header>
+
+<main>
+    <section class="card">
+        <h2>Capture</h2>
+        <div class="capture">
+            <div class="capture-buttons">
+                <button id="record-btn" class="primary">Record</button>
+                <button id="stop-btn" disabled>Stop</button>
+                <span id="record-timer" class="timer">0:00</span>
+            </div>
+            <div id="drop-zone" class="dropzone">
+                <p>Drop a <code>.wav</code>, <code>.mp3</code>, <code>.flac</code> or <code>.ogg</code> file here</p>
+                <p class="muted">or</p>
+                <label class="file-pick">
+                    <input type="file" id="file-input" accept="audio/*" />
+                    <span>Choose a file</span>
+                </label>
+            </div>
+            <details class="advanced">
+                <summary>Reference transcript (optional, for WER)</summary>
+                <textarea id="reference" placeholder="Reference text used to compute WER..."></textarea>
+            </details>
+        </div>
+    </section>
+
+    <section class="card" id="results-card" hidden>
+        <h2>Result</h2>
+        <div class="results-grid">
+            <div class="result-block">
+                <h3>Transcript</h3>
+                <p id="transcript-text" class="transcript"></p>
+                <div class="metrics" id="metrics"></div>
+            </div>
+            <div class="result-block">
+                <h3>Understanding</h3>
+                <dl class="kv">
+                    <dt>Intent</dt><dd id="intent"></dd>
+                    <dt>Sentiment</dt><dd id="sentiment"></dd>
+                    <dt>Summary</dt><dd id="summary"></dd>
+                </dl>
+                <h4>Entities</h4>
+                <ul class="chips" id="entities"></ul>
+                <h4>Keywords</h4>
+                <ul class="chips" id="keywords"></ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Recent transcripts</h2>
+        <table class="history">
+            <thead>
+                <tr><th>When</th><th>Source</th><th>Duration</th><th>Text</th></tr>
+            </thead>
+            <tbody id="history-body">
+                <tr><td colspan="4" class="muted">No transcripts yet.</td></tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+
+<footer>
+    <p>API at <a href="/docs">/docs</a>. WebSocket stream at <code>/ws/stream</code>.</p>
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
