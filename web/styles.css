@@ -196,6 +196,136 @@ table.history th, table.history td {
 table.history th { color: var(--muted); font-weight: 500; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
 table.history td.muted { text-align: center; padding: 20px; }
 
+.card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    gap: 16px;
+}
+.card-head h2 { margin: 0; }
+
+.legend { display: flex; gap: 14px; color: var(--muted); font-size: 11px; }
+.legend-item { display: inline-flex; align-items: center; gap: 5px; }
+.legend .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+.dot-idle    { background: #3a4554; }
+.dot-active  { background: var(--accent); box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.25); }
+.dot-done    { background: var(--positive); }
+.dot-error   { background: var(--negative); }
+
+.pipeline-card { padding-bottom: 6px; }
+.pipeline-wrap {
+    width: 100%;
+    overflow-x: auto;
+    background: linear-gradient(180deg, var(--bg-card) 0%, #131820 100%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 8px;
+}
+#pipeline-svg { width: 100%; height: auto; min-width: 720px; display: block; }
+
+.node-rect {
+    fill: var(--bg-elev);
+    stroke: #2c3340;
+    stroke-width: 1;
+    transition: fill 200ms ease, stroke 200ms ease;
+    cursor: pointer;
+    rx: 8;
+}
+.node-group:hover .node-rect { stroke: var(--accent); }
+.node-group.active .node-rect {
+    fill: rgba(88, 166, 255, 0.16);
+    stroke: var(--accent);
+    animation: nodePulse 1.4s ease-in-out infinite;
+}
+.node-group.done .node-rect    { stroke: var(--positive); }
+.node-group.error .node-rect   { stroke: var(--negative); }
+.node-group.selected .node-rect { stroke: var(--accent); stroke-width: 1.6; }
+
+.node-label   { fill: var(--text); font-size: 13px; font-weight: 600; pointer-events: none; }
+.node-sub     { fill: var(--muted); font-size: 10.5px; pointer-events: none; }
+.node-timing  { fill: var(--accent); font-size: 10px; pointer-events: none; }
+
+.node-dot { r: 4; transition: fill 200ms ease; }
+.node-dot.idle    { fill: #3a4554; }
+.node-dot.active  { fill: var(--accent); }
+.node-dot.done    { fill: var(--positive); }
+.node-dot.error   { fill: var(--negative); }
+
+.edge {
+    fill: none;
+    stroke: #2c3340;
+    stroke-width: 1.4;
+    transition: stroke 250ms ease;
+}
+.edge.lit { stroke: var(--accent); stroke-width: 1.8; }
+.edge-flow {
+    fill: none;
+    stroke: url(#flow);
+    stroke-width: 2.4;
+    stroke-dasharray: 8 12;
+    opacity: 0;
+    transition: opacity 200ms ease;
+}
+.edge-flow.lit { opacity: 1; animation: flowDash 1.4s linear infinite; }
+
+@keyframes nodePulse {
+    0%, 100% { filter: drop-shadow(0 0 0 rgba(88, 166, 255, 0)); }
+    50%      { filter: drop-shadow(0 0 6px rgba(88, 166, 255, 0.6)); }
+}
+@keyframes flowDash {
+    to { stroke-dashoffset: -40; }
+}
+
+.pipeline-detail {
+    margin-top: 14px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+}
+.pipeline-detail .detail-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+.pipeline-detail h3 { margin: 0; font-size: 14px; }
+.pipeline-detail h4 {
+    margin: 10px 0 6px;
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+dl.kv.compact { display: grid; grid-template-columns: 90px 1fr; gap: 2px 12px; margin: 0; }
+dl.kv.compact dt { margin: 0; }
+dl.kv.compact dd { margin: 0; font-size: 13px; }
+
+.detail-output {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+    margin: 0;
+    color: var(--text);
+    font-size: 12px;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    max-height: 240px;
+    overflow: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+button.ghost {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 4px 10px;
+    font-size: 11px;
+}
+button.ghost:hover { color: var(--text); border-color: var(--accent); }
+
 footer {
     text-align: center;
     color: var(--muted);

@@ -42,6 +42,48 @@
         </div>
     </section>
 
+    <section class="card pipeline-card">
+        <div class="card-head">
+            <h2>Pipeline</h2>
+            <div class="legend">
+                <span class="legend-item"><i class="dot dot-idle"></i>idle</span>
+                <span class="legend-item"><i class="dot dot-active"></i>running</span>
+                <span class="legend-item"><i class="dot dot-done"></i>done</span>
+                <span class="legend-item"><i class="dot dot-error"></i>error</span>
+            </div>
+        </div>
+        <div class="pipeline-wrap">
+            <svg id="pipeline-svg" viewBox="0 0 1000 260" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Speech understanding pipeline diagram">
+                <defs>
+                    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
+                            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#3a4554" />
+                    </marker>
+                    <linearGradient id="flow" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%"  stop-color="#58a6ff" stop-opacity="0"/>
+                        <stop offset="50%" stop-color="#58a6ff" stop-opacity="0.9"/>
+                        <stop offset="100%" stop-color="#58a6ff" stop-opacity="0"/>
+                    </linearGradient>
+                </defs>
+                <g id="edges"></g>
+                <g id="nodes"></g>
+            </svg>
+        </div>
+        <aside id="pipeline-detail" class="pipeline-detail" hidden>
+            <div class="detail-head">
+                <h3 id="detail-title">Stage</h3>
+                <button id="detail-close" class="ghost" aria-label="Close details">close</button>
+            </div>
+            <dl class="kv compact">
+                <dt>Module</dt><dd id="detail-module"></dd>
+                <dt>Backend</dt><dd id="detail-backend"></dd>
+                <dt>Last run</dt><dd id="detail-timing"></dd>
+            </dl>
+            <h4>Output</h4>
+            <pre id="detail-output" class="detail-output">click a stage during or after a transcription to inspect its output</pre>
+        </aside>
+    </section>
+
     <section class="card" id="results-card" hidden>
         <h2>Result</h2>
         <div class="results-grid">
