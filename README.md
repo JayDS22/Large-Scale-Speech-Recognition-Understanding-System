@@ -53,40 +53,6 @@ flowchart LR
 > when done, and red on error; clicking a node opens a panel with the
 > module path, last-run timing, and a sample of that stage's output.
 
-ASCII fallback for viewers that don't render Mermaid:
-
-```
-                          +---------+
-                          | dataset |
-                          +----+----+
-                               |
-   +----------+        +-------v-------+        +-----+        +-----+
-   | mic /    +------->+   Capture     +------->+ VAD +------->+ ASR |
-   | upload   |        |  asr.audio_io |        +-----+        +--+--+
-   +----------+        +---------------+                          |
-                                                                  |
-              +-------------+-----------+------------+------------+
-              v             v           v            v            v
-          +-------+    +--------+   +--------+   +--------+   +--------+
-          |Intent |    |Entities|   |Sentmnt |   |Keywords|   |Summary |
-          |  BART |    |BERT-NER|   |DistilBT|   |  YAKE  |   |DistilBT|
-          +---+---+    +---+----+   +---+----+   +---+----+   +---+----+
-              |            |            |             |            |
-              +-----+------+-----+------+------+------+-----+------+
-                    |            |             |            |
-                    v            v             v            v
-                          +---------------+
-                          | SQLite store  |
-                          +-------+-------+
-                                  |
-                       +----------+----------+
-                       v                     v
-                +-------------+        +-----------+
-                | REST + WS   |        | WER / CER |
-                | FastAPI     |        |  jiwer    |
-                +-------------+        +-----------+
-```
-
 ## Components
 
 | Stage | Module | Default model |
