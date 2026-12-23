@@ -53,7 +53,6 @@ flowchart LR
 > when done, and red on error; clicking a node opens a panel with the
 > module path, last-run timing, and a sample of that stage's output.
 
-
 ## Components
 
 | Stage | Module | Default model |
